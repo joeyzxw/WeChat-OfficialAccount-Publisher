@@ -19,11 +19,28 @@
 
 ## 快速开始
 
-### 1. 安装依赖
+### 1. 一键安装（推荐）
 
 ```bash
+curl -fsSL https://raw.githubusercontent.com/joeyzxw/WeChat-OfficialAccount-Publisher/main/install.sh | bash
+```
+
+自动检测 Agent 环境（WorkBuddy / Claude Code / Cursor / Codex），
+clone 到对应的 skills 目录，并安装 Python 依赖。
+
+指定安装目录：`bash install.sh --dir ~/.claude/skills`（或环境变量 `INSTALL_DIR`）；
+重装加 `--force`。
+
+<details>
+<summary>手动安装（不想用脚本的话）</summary>
+
+```bash
+git clone https://github.com/joeyzxw/WeChat-OfficialAccount-Publisher.git
+cp -r WeChat-OfficialAccount-Publisher/wxpublish ~/.workbuddy/skills/   # 或你的 skills 目录
 pip3 install markdown
 ```
+
+</details>
 
 ### 2. 配置密钥（每个用户用自己的公众号凭证）
 
