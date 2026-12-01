@@ -69,7 +69,6 @@ python3 scripts/wxpublish.py draft <文章.md> [--title 短标题] [--cover 封�
 - 封面自动匹配链（无需传 `--cover`）：`--cover` 参数 >
   frontmatter `cover:` > 与文章同名图 > `cover.*` > `covers/` 同名图 >
   正文第一张图。比例偏离 2.35:1/1:1 时脚本会告警。
-- macOS 替身（快捷方式）文件会自动解析为真实路径。
 - 执行后向用户报告 media_id，提示其到公众号后台「草稿箱」人工审核。
 
 ### 3. 一键发布（人工审核通过后）

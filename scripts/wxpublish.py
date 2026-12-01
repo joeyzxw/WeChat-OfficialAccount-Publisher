@@ -383,32 +383,8 @@ def upload_inline_images(token, html, md_dir):
 
 
 # ---------------- 命令 ----------------
-def resolve_alias(path):
-    """macOS 替身/快捷方式（bookmark）解析为真实文件路径"""
-    import subprocess
-    try:
-        with open(path, "rb") as f:
-            if f.read(8) != b"bookmark":
-                return path
-    except OSError:
-        return path
-    try:
-        out = subprocess.run(
-            ["osascript", "-e",
-             f'tell application "Finder" to get POSIX path of (original item of (POSIX file "{path}"))'],
-            capture_output=True, text=True, timeout=10)
-        real = out.stdout.strip()
-        if real and Path(real).exists():
-            print(f"· 检测到替身文件，已解析为真实文件: {Path(real).name}")
-            return Path(real)
-    except Exception:
-        pass
-    die(f"{path} 是 macOS 替身（快捷方式）文件，无法解析其目标。\n"
-        f"请在编辑器中打开真实文件后另存为 .md，或直接提供真实文件路径")
-
-
 def cmd_preview(args):
-    md_path = resolve_alias(Path(args.file))
+    md_path = Path(args.file)
     if not md_path.exists():
         die(f"文件不存在: {md_path}")
     md_text = md_path.read_text(encoding="utf-8")
@@ -426,7 +402,7 @@ def cmd_preview(args):
 
 
 def cmd_draft(args):
-    md_path = resolve_alias(Path(args.file))
+    md_path = Path(args.file)
     if not md_path.exists():
         die(f"文件不存在: {md_path}")
     md_text = md_path.read_text(encoding="utf-8")

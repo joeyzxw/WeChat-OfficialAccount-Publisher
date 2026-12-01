@@ -49,7 +49,7 @@ python3 scripts/wxpublish.py init
 | `[40007] 不合法的 media_id` | 封面须为永久素材 ID，工具已自动处理 |
 | 正文图片不显示 | 微信过滤外链图片，工具已自动走 media/uploadimg 上传 |
 | `ModuleNotFoundError: markdown` | `pip3 install markdown` |
-| UnicodeDecodeError | 文件不是 UTF-8 文本（macOS 替身文件会自动解析；否则检查文件编码） |
+| UnicodeDecodeError | 文件不是 UTF-8 文本，检查文件编码 |
 
 ## 技术要点（排障参考）
 

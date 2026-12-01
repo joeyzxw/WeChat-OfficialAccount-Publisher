@@ -54,7 +54,6 @@ python3 scripts/wxpublish.py publish --latest
 - **排版**：微信内联样式 HTML（标题/加粗/删除线/列表/引用/代码块/表格/图片），`STYLES` 字典可换肤
 - **封面自动匹配**：`--cover` > frontmatter `cover:` > 与文章同名图 > `cover.*` > `covers/` 同名图 > 正文首图；自动解析尺寸，比例偏离 2.35:1/1:1 时告警
 - **图片自动上传**：正文图走 `media/uploadimg`，封面走 `material/add_material`（微信 API 硬性要求，工具已处理）
-- **macOS 替身文件**自动解析为真实路径
 - **安全设计**：密钥物理隔离、发布前人工确认、报错只显示 AppID 前 6 位
 
 ## 作为 Skill 使用（WorkBuddy）
